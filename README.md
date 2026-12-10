@@ -58,12 +58,30 @@ Currently focused on: **agentic AI systems**, **LLM orchestration**, and **event
 
 ## Featured Projects
 
-### 🚗 [Iglu — Real-Time Driver Monitoring](https://github.com/thomaszambrano/App-Iglu)
+### 🚗 [SWQ — Driver Safety Platform for Transport Fleets](https://github.com/thomaszambrano/SWQ)
 > **Startup I co-founded** · Co-Founder & Lead Engineer
 
-Fleet-safety platform: real-time GPS telemetry per driver plus on-device drowsiness detection. The open-source detection engine runs MediaPipe Face Landmarker (478 3D landmarks) in the browser via WASM, fuses eye closure, yawning, head tilt and stillness into a 0–100 fatigue score, and never uploads a frame.
+Real-time GPS telemetry per driver plus on-device drowsiness detection — the [detection engine](https://github.com/thomaszambrano/App-Iglu) runs MediaPipe Face Landmarker in the browser via WASM and never uploads a frame. Now rebuilding it from the ground up: event contract and ADRs, a 14-table schema with range-partitioned telemetry, write access enforced by Postgres roles with column-level grants and append-only triggers, and 593 tests against a real database in CI. The evaluation harness was designed **before** the detector, so nothing gets trained that can't be measured.
 
-`React 19` `TypeScript` `MediaPipe (WASM)` `WebRTC` `Python/OpenCV` `FastAPI` `Supabase` `Capacitor (Android)`
+`Python` `FastAPI` `PostgreSQL` `React 19` `TypeScript` `MediaPipe (WASM)` `OpenCV` `Capacitor (Android)` `pytest`
+
+---
+
+### 🏎️ [F1 Pit Wall — Autonomous Data Agent](https://github.com/thomaszambrano/F1)
+> Personal project · agent design and evaluation
+
+Analysis agent on the Claude Agent SDK, backed by an in-process MCP server of five tools over the OpenF1 API. Run deliberately **without shell access**, so all computation lives inside the tools and every figure in its report traces back to one tool call. Along the way I found a result of my own was false — a degradation figure that looked like it replicated across two circuits was non-identifiable at one of them — and fixed the tool rather than the number: it now declares the parameter non-identifiable instead of returning a confident value.
+
+`Python` `Claude Agent SDK` `MCP` `OpenF1 API` `pandas`
+
+---
+
+### 🏥 WhatsApp AI Scheduling Agent — Hospital de Guarne
+> Freelance · real hospital in Antioquia, Colombia
+
+Event-driven backend that automates medical appointment scheduling over WhatsApp, in production with real patients. Messages route through Evolution API → FastAPI webhook → Redis Streams → Gemini LLM → hospital HIS, with rate limiting, JWT auth and explicit rules for when a conversation stops being the agent's and becomes a human's.
+
+`FastAPI` `LangGraph` `Google Gemini` `Redis Streams` `Supabase` `Docker Compose`
 
 ---
 
@@ -76,21 +94,30 @@ AI co-pilot for DevOps incident response. Ingests Prometheus alerts, correlates 
 
 ---
 
-### 🏥 WhatsApp AI Scheduling Agent — Hospital de Guarne
-> Freelance · real hospital in Antioquia, Colombia
+### ⚖️ [Jurisprudencia CO — RAG Search over Case Law](https://github.com/thomaszambrano/Sinfo)
+> Personal project · retrieval and product
 
-Event-driven backend that automates medical appointment scheduling over WhatsApp. Messages route through Evolution API → FastAPI webhook → Redis Streams → Gemini LLM → hospital HIS.
+Semantic search over Colombian Constitutional Court rulings. Users ask in natural language and get the relevant rulings back with citations, instead of guessing keywords.
 
-`FastAPI` `LangGraph` `Google Gemini` `Redis Streams` `Supabase` `Docker Compose`
+`Next.js 15` `TypeScript` `Gemini embeddings` `pgvector` `Supabase`
 
 ---
 
-### ⛓️ [OriginPass — Product Authenticity on Monad](https://github.com/Handoo-co/Monad)
-> MonadBlitz Medellín Hackathon · Jun 2026
+### 🧠 [Self-Improvement Agent — Memory & Reflection Benchmark](https://github.com/thomaszambrano/Self-ImprovementAgent)
+> Personal project · agent evaluation
 
-On-chain passport system for physical product certification. Brands issue immutable certificates per serial number; buyers verify authenticity in ~400ms via QR scan on Monad Testnet.
+Does written self-reflection measurably improve an LLM agent across episodes? Three arms — no memory, raw episode memory, retrieved reflection — over a fixed grid of six seeds, with token cost recorded per run, so the gain is measured against controls rather than asserted.
 
-`Solidity` `Foundry` `Monad Testnet` `wagmi` `RainbowKit` `React 19`
+`Python` `LLM agents` `evaluation design` `YAML experiment grid`
+
+---
+
+### 🗄️ [DFSha — Distributed File System in Go](https://github.com/thomaszambrano/DFS-Topicos-Telematica)
+> University project · distributed systems
+
+Separate control and data planes over REST and gRPC, chunked storage across DataNodes, immutable versioning, heartbeat membership and end-to-end integrity checks. Python client included.
+
+`Go` `gRPC` `REST` `Python` `Docker`
 
 ---
 
@@ -104,5 +131,5 @@ On-chain passport system for physical product certification. Brands issue immuta
 ---
 
 <p align="center">
-  <i>Open to software engineering internships in Europe · tosorioz@eafit.edu.co</i>
+  <i>Open to software engineering internships · Medellín, Colombia / remote / Europe · tosorioz@eafit.edu.co</i>
 </p>
